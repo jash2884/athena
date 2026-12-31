@@ -4,7 +4,7 @@ from app.fixtures.simulated import DATA
 from app.core.config import DATABASE_URL
 from app.ingest import parse_csv
 from app.db.session import SessionLocal
-from app.db.models import Base, Instrument, HistoricalPrice, DataImport
+from app.db.models import Base, Instrument, HistoricalPrice, DataImport, IPO, IPOApplication
 from sqlalchemy import text
 from sqlalchemy.exc import IntegrityError
 app=FastAPI(title='ATHENA Research API',version='0.2.0')
@@ -85,4 +85,34 @@ def history(symbol:str):
   rows=db.query(HistoricalPrice).filter_by(symbol=symbol.upper()).order_by(HistoricalPrice.session).all()
   return {'source':'csv_import' if rows else 'unavailable','items':[{'time':r.session.isoformat(),'open':float(r.open),'high':float(r.high),'low':float(r.low),'close':float(r.close),'volume':r.volume} for r in rows]}
  except Exception as e: raise HTTPException(503,'Database unavailable') from e
+ finally: db.close()
+
+@app.get('/api/ipos')
+def ipos(status:str|None=None,segment:str|None=None):
+ db=SessionLocal()
+ try:
+  query=db.query(IPO)
+  if status: query=query.filter(IPO.status==status.lower())
+  if segment: query=query.filter(IPO.segment==segment.upper())
+  return [{'symbol':i.symbol,'name':i.name,'status':i.status,'segment':i.segment,'source':i.source} for i in query.order_by(IPO.name).all()]
+ except Exception as e: raise HTTPException(503,'Database unavailable') from e
+ finally: db.close()
+@app.get('/api/ipos/{symbol}')
+def ipo_detail(symbol:str):
+ db=SessionLocal()
+ try:
+  item=db.get(IPO,symbol.upper())
+  if not item: raise HTTPException(404,'IPO unavailable; no verified record exists')
+  return {'symbol':item.symbol,'name':item.name,'status':item.status,'segment':item.segment,'source':item.source}
+ finally: db.close()
+@app.post('/api/ipos/{symbol}/applications')
+def track_ipo_application(symbol:str,category:str,lots:int):
+ if lots<1 or lots>100000: raise HTTPException(422,'lots must be between 1 and 100000')
+ db=SessionLocal()
+ try:
+  if not db.get(IPO,symbol.upper()): raise HTTPException(404,'IPO unavailable; application not stored')
+  item=IPOApplication(ipo_symbol=symbol.upper(),category=category,status='planned',lots=lots)
+  db.add(item); db.commit(); return {'id':item.id,'status':item.status}
+ except HTTPException: raise
+ except Exception as e: db.rollback(); raise HTTPException(503,'Database unavailable') from e
  finally: db.close()
