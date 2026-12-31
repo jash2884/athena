@@ -33,3 +33,4 @@ No production market feeds or real-time data are configured. Simulated fixtures 
 - Added IPO list/filter, detail and manual application tracking API contracts. These return honest empty/unavailable states without verified IPO rows and validate lots; 5 backend tests, frontend lint and TypeScript pass.
 - Added a Docker Compose PostgreSQL development service and `.env.example`; Docker is installed but no daemon is available in the current environment, so container startup could not be verified.
 - IPO calendar and detail routes now consume the IPO API, filter segment, and show explicit loading/unavailable/empty states with source attribution for available records.
+- Stock search/detail now merge persisted imported instruments with explicitly simulated demo fixtures; imported symbols expose unavailable price/change fields rather than fabricated values when no history exists.

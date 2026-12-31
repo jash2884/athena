@@ -22,12 +22,27 @@ def readiness():
 @app.get('/api/market/overview')
 def overview(): return {'simulated':True,'source':'synthetic_fixture','items':DATA}
 @app.get('/api/stocks')
-def stocks(q:str=''): return [x for x in DATA if q.lower() in x['symbol'].lower() or q.lower() in x['name'].lower()]
+def stocks(q:str=''):
+ fixtures=[x for x in DATA if q.lower() in x['symbol'].lower() or q.lower() in x['name'].lower()]
+ db=SessionLocal()
+ try:
+  stored=db.query(Instrument).filter(Instrument.symbol.ilike(f'%{q}%')|Instrument.name.ilike(f'%{q}%')).all()
+  merged={x['symbol']:x for x in fixtures}
+  for x in stored: merged.setdefault(x.symbol,{'symbol':x.symbol,'name':x.name,'source':'csv_import','simulated':False,'price':None,'change_pct':None,'volume':None})
+  return list(merged.values())
+ except Exception: return fixtures
+ finally: db.close()
 @app.get('/api/stocks/{symbol}')
 def stock(symbol:str):
  x=next((x for x in DATA if x['symbol']==symbol.upper()),None)
- if not x: raise HTTPException(404,'Instrument unavailable')
- return x
+ if x: return x
+ db=SessionLocal()
+ try:
+  stored=db.get(Instrument,symbol.upper())
+  if not stored: raise HTTPException(404,'Instrument unavailable')
+  last=db.query(HistoricalPrice).filter_by(symbol=symbol.upper()).order_by(HistoricalPrice.session.desc()).first()
+  return {'symbol':stored.symbol,'name':stored.name,'source':'csv_import' if last else 'unavailable','simulated':False,'price':float(last.close) if last else None,'change_pct':None,'volume':last.volume if last else None}
+ finally: db.close()
 @app.post('/api/import/ohlcv')
 async def import_csv(file:UploadFile):
  try: rows,errors=parse_csv(await file.read())
