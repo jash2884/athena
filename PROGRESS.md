@@ -27,3 +27,4 @@ No production market feeds or real-time data are configured. Simulated fixtures 
 - Added SQLite schema persistence and uniqueness tests: 5 backend tests pass. This verifies model behavior, not PostgreSQL server connectivity or Alembic against a live PostgreSQL instance.
 - Dashboard now loads the persistent watchlist, and supports removing saved entries with an explicit unavailable state when the database cannot be reached.
 - Latest frontend production build passed; lint and TypeScript checks passed. Alembic upgrade passed against temporary SQLite. No PostgreSQL daemon/container exists in the environment, so PostgreSQL-specific integration remains unverified.
+- Local smoke check: FastAPI `/api/health` and `/api/stocks?q=DEMO` returned HTTP 200; Next.js `/` returned HTTP 200. Browser runtime was unavailable, so screenshot/visual interaction inspection was not completed.
