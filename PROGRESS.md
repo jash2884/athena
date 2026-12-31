@@ -36,3 +36,4 @@ No production market feeds or real-time data are configured. Simulated fixtures 
 - Stock search/detail now merge persisted imported instruments with explicitly simulated demo fixtures; imported symbols expose unavailable price/change fields rather than fabricated values when no history exists.
 - Fixed stock explorer rendering for imported symbols with unavailable price/change values; it displays “Unavailable” instead of formatting null as a quote.
 - Added CSV validation-only endpoint and pre-import client preview/count feedback; storage occurs only after explicit submit. Backend tests remain green and frontend lint/type checks pass.
+- Expanded API regression coverage to 7 passing tests for simulated provenance and unknown stock handling; database connection failures now map to 503 rather than unhandled errors.

@@ -42,6 +42,8 @@ def stock(symbol:str):
   if not stored: raise HTTPException(404,'Instrument unavailable')
   last=db.query(HistoricalPrice).filter_by(symbol=symbol.upper()).order_by(HistoricalPrice.session.desc()).first()
   return {'symbol':stored.symbol,'name':stored.name,'source':'csv_import' if last else 'unavailable','simulated':False,'price':float(last.close) if last else None,'change_pct':None,'volume':last.volume if last else None}
+ except HTTPException: raise
+ except Exception as e: raise HTTPException(503,'Database unavailable') from e
  finally: db.close()
 @app.post('/api/import/ohlcv')
 async def import_csv(file:UploadFile):
