@@ -34,3 +34,4 @@ No production market feeds or real-time data are configured. Simulated fixtures 
 - Added a Docker Compose PostgreSQL development service and `.env.example`; Docker is installed but no daemon is available in the current environment, so container startup could not be verified.
 - IPO calendar and detail routes now consume the IPO API, filter segment, and show explicit loading/unavailable/empty states with source attribution for available records.
 - Stock search/detail now merge persisted imported instruments with explicitly simulated demo fixtures; imported symbols expose unavailable price/change fields rather than fabricated values when no history exists.
+- Fixed stock explorer rendering for imported symbols with unavailable price/change values; it displays “Unavailable” instead of formatting null as a quote.
