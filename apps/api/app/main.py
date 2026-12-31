@@ -5,11 +5,20 @@ from app.core.config import DATABASE_URL
 from app.ingest import parse_csv
 from app.db.session import SessionLocal
 from app.db.models import Base, Instrument, HistoricalPrice, DataImport
+from sqlalchemy import text
 from sqlalchemy.exc import IntegrityError
 app=FastAPI(title='ATHENA Research API',version='0.2.0')
 app.add_middleware(CORSMiddleware,allow_origins=['http://localhost:3000'],allow_methods=['GET','POST','DELETE'],allow_headers=['*'])
 @app.get('/api/health')
 def health(): return {'status':'ok','database_configured':DATABASE_URL!='','mode':'development'}
+@app.get('/api/ready')
+def readiness():
+ db=SessionLocal()
+ try:
+  db.execute(text('SELECT 1')); return {'status':'ready','database':'connected'}
+ except Exception:
+  raise HTTPException(503,{'status':'not_ready','database':'unavailable'})
+ finally: db.close()
 @app.get('/api/market/overview')
 def overview(): return {'simulated':True,'source':'synthetic_fixture','items':DATA}
 @app.get('/api/stocks')
