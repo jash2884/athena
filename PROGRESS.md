@@ -11,3 +11,10 @@
 
 ## Known boundaries
 No production market feeds or real-time data are configured. Simulated fixtures are for development only. Provider availability, access rights and redistribution terms must be confirmed before live ingestion.
+
+## Continued implementation checkpoint
+- SQLAlchemy entities cover instruments, OHLCV history, watchlist rows, IPOs and import history; Alembic baseline added.
+- CSV API validates rows, reports duplicate rows and persists valid OHLCV plus an import record when PostgreSQL is reachable.
+- Added stock search/detail API routes and parser tests.
+- API: 3 tests passed. Frontend lint: 0 errors, 1 PostCSS config warning. TypeScript check and Next production build passed.
+- Persistence was not tested against a running PostgreSQL service. UI remains the initial dashboard; watchlist UI, chart integration and IPO research routes remain outstanding.
