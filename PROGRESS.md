@@ -24,3 +24,4 @@ No production market feeds or real-time data are configured. Simulated fixtures 
 - Latest API tests remain 3 passed; frontend lint and TypeScript checks pass. PostgreSQL-backed endpoint integration is not yet verified.
 - Added persistent watchlist Add action to the stock explorer with explicit database-unavailable feedback.
 - Added IPO intelligence unavailable page; it deliberately shows no listings until a verified data source exists.
+- Added SQLite schema persistence and uniqueness tests: 5 backend tests pass. This verifies model behavior, not PostgreSQL server connectivity or Alembic against a live PostgreSQL instance.
