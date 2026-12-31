@@ -26,3 +26,4 @@ No production market feeds or real-time data are configured. Simulated fixtures 
 - Added IPO intelligence unavailable page; it deliberately shows no listings until a verified data source exists.
 - Added SQLite schema persistence and uniqueness tests: 5 backend tests pass. This verifies model behavior, not PostgreSQL server connectivity or Alembic against a live PostgreSQL instance.
 - Dashboard now loads the persistent watchlist, and supports removing saved entries with an explicit unavailable state when the database cannot be reached.
+- Latest frontend production build passed; lint and TypeScript checks passed. Alembic upgrade passed against temporary SQLite. No PostgreSQL daemon/container exists in the environment, so PostgreSQL-specific integration remains unverified.
