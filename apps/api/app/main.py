@@ -131,3 +131,8 @@ def track_ipo_application(symbol:str,category:str,lots:int):
  except HTTPException: raise
  except Exception as e: db.rollback(); raise HTTPException(503,'Database unavailable') from e
  finally: db.close()
+@app.post('/api/import/ohlcv/validate')
+async def validate_csv(file:UploadFile):
+ try: rows,errors=parse_csv(await file.read())
+ except (UnicodeDecodeError,ValueError) as e: raise HTTPException(422,str(e))
+ return {'source':'csv_upload','status':'validated','accepted':len(rows),'errors':errors,'preview':rows[:25]}
