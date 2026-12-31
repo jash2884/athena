@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+
+# Node / Next
+node_modules/
+.next/
+
+# Local configuration and generated data
+.env
+.env.*
+!.env.example
+*.parquet
