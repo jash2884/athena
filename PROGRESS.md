@@ -20,3 +20,5 @@ No production market feeds or real-time data are configured. Simulated fixtures 
 - Persistence was not tested against a running PostgreSQL service. UI remains the initial dashboard; watchlist UI, chart integration and IPO research routes remain outstanding.
 - Frontend now has a searchable instrument table, stock detail route, and a genuine Lightweight Charts candlestick component; all chart data is visibly labelled synthetic demo.
 - Frontend lint warnings/errors fixed; current validation/build underway.
+- Added persistent watchlist REST endpoints and imported-price history endpoint. These require PostgreSQL; unavailable data is returned as unavailable rather than synthesized.
+- Latest API tests remain 3 passed; frontend lint and TypeScript checks pass. PostgreSQL-backed endpoint integration is not yet verified.

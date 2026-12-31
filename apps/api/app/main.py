@@ -38,3 +38,42 @@ async def import_csv(file:UploadFile):
  except Exception as e:
   db.rollback(); raise HTTPException(503,'Database unavailable; import was not stored') from e
  finally: db.close()
+@app.get('/api/watchlist')
+def watchlist():
+ db=SessionLocal()
+ try: return [{'symbol':x.symbol,'name':x.name} for x in db.query(Instrument).join(__import__('app.db.models',fromlist=['WatchlistItem']).WatchlistItem).all()]
+ except Exception as e: raise HTTPException(503,'Database unavailable') from e
+ finally: db.close()
+@app.post('/api/watchlist/{symbol}')
+def add_watchlist(symbol:str):
+ from app.db.models import WatchlistItem
+ symbol=symbol.upper(); db=SessionLocal()
+ try:
+  instrument=db.get(Instrument,symbol)
+  if not instrument:
+   fixture=next((x for x in DATA if x['symbol']==symbol),None)
+   if not fixture: raise HTTPException(404,'Instrument unavailable')
+   instrument=Instrument(symbol=symbol,name=fixture['name']); db.add(instrument); db.flush()
+  if not db.get(WatchlistItem,symbol): db.add(WatchlistItem(symbol=symbol))
+  db.commit(); return {'symbol':symbol,'status':'saved'}
+ except HTTPException: raise
+ except Exception as e: db.rollback(); raise HTTPException(503,'Database unavailable') from e
+ finally: db.close()
+@app.delete('/api/watchlist/{symbol}')
+def remove_watchlist(symbol:str):
+ from app.db.models import WatchlistItem
+ db=SessionLocal()
+ try:
+  item=db.get(WatchlistItem,symbol.upper())
+  if item: db.delete(item); db.commit()
+  return {'symbol':symbol.upper(),'status':'removed'}
+ except Exception as e: db.rollback(); raise HTTPException(503,'Database unavailable') from e
+ finally: db.close()
+@app.get('/api/stocks/{symbol}/history')
+def history(symbol:str):
+ db=SessionLocal()
+ try:
+  rows=db.query(HistoricalPrice).filter_by(symbol=symbol.upper()).order_by(HistoricalPrice.session).all()
+  return {'source':'csv_import' if rows else 'unavailable','items':[{'time':r.session.isoformat(),'open':float(r.open),'high':float(r.high),'low':float(r.low),'close':float(r.close),'volume':r.volume} for r in rows]}
+ except Exception as e: raise HTTPException(503,'Database unavailable') from e
+ finally: db.close()
