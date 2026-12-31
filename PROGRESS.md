@@ -18,3 +18,5 @@ No production market feeds or real-time data are configured. Simulated fixtures 
 - Added stock search/detail API routes and parser tests.
 - API: 3 tests passed. Frontend lint: 0 errors, 1 PostCSS config warning. TypeScript check and Next production build passed.
 - Persistence was not tested against a running PostgreSQL service. UI remains the initial dashboard; watchlist UI, chart integration and IPO research routes remain outstanding.
+- Frontend now has a searchable instrument table, stock detail route, and a genuine Lightweight Charts candlestick component; all chart data is visibly labelled synthetic demo.
+- Frontend lint warnings/errors fixed; current validation/build underway.
