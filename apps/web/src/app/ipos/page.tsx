@@ -1,0 +1,2 @@
+import Link from 'next/link';
+export default function Ipos(){return <main className="shell page"><Link href="/">← Overview</Link><div className="heading"><div><div className="eyebrow">Primary markets</div><h1>IPO intelligence</h1></div><span className="sim">No verified feed</span></div><section className="panel"><h2>Listings unavailable</h2><p className="small">No IPO source is connected. ATHENA will not invent issue dates, price bands, subscriptions or listing outcomes. Connect verified exchange or issuer data before displaying listings.</p></section></main>}

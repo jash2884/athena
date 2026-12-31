@@ -22,3 +22,5 @@ No production market feeds or real-time data are configured. Simulated fixtures 
 - Frontend lint warnings/errors fixed; current validation/build underway.
 - Added persistent watchlist REST endpoints and imported-price history endpoint. These require PostgreSQL; unavailable data is returned as unavailable rather than synthesized.
 - Latest API tests remain 3 passed; frontend lint and TypeScript checks pass. PostgreSQL-backed endpoint integration is not yet verified.
+- Added persistent watchlist Add action to the stock explorer with explicit database-unavailable feedback.
+- Added IPO intelligence unavailable page; it deliberately shows no listings until a verified data source exists.
