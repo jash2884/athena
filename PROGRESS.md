@@ -25,3 +25,4 @@ No production market feeds or real-time data are configured. Simulated fixtures 
 - Added persistent watchlist Add action to the stock explorer with explicit database-unavailable feedback.
 - Added IPO intelligence unavailable page; it deliberately shows no listings until a verified data source exists.
 - Added SQLite schema persistence and uniqueness tests: 5 backend tests pass. This verifies model behavior, not PostgreSQL server connectivity or Alembic against a live PostgreSQL instance.
+- Dashboard now loads the persistent watchlist, and supports removing saved entries with an explicit unavailable state when the database cannot be reached.
