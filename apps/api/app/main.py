@@ -59,7 +59,7 @@ async def import_csv(file:UploadFile):
   if not rows: raise HTTPException(422,'CSV contains no valid rows')
   db.flush(); saved=0
   for row in rows:
-   if db.query(HistoricalPrice).filter_by(symbol=row['symbol'],session=row['date']).first():
+   if db.query(HistoricalPrice).filter_by(symbol=row['symbol'],session=__import__('datetime').date.fromisoformat(row['date'])).first():
     errors.append({'row':row['date'],'error':'already imported'}); continue
    db.add(HistoricalPrice(symbol=row['symbol'],session=__import__('datetime').date.fromisoformat(row['date']),open=row['open'],high=row['high'],low=row['low'],close=row['close'],volume=row['volume'],source='csv_import')); saved+=1
   db.add(DataImport(filename=file.filename or 'upload.csv',status='complete',rows_imported=saved)); db.commit()

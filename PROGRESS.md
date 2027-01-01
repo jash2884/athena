@@ -38,3 +38,4 @@ No production market feeds or real-time data are configured. Simulated fixtures 
 - Added CSV validation-only endpoint and pre-import client preview/count feedback; storage occurs only after explicit submit. Backend tests remain green and frontend lint/type checks pass.
 - Expanded API regression coverage to 7 passing tests for simulated provenance and unknown stock handling; database connection failures now map to 503 rather than unhandled errors.
 - CSV import/preview endpoints reject uploads over 10 MB; persistence normalizes session values to Python dates. API tests: 7 passed.
+- PostgreSQL became available and was verified: Alembic upgrade; CSV upload persisted one OHLCV row; duplicate upload was detected; stock detail, history and watchlist endpoints round-tripped the persisted instrument successfully. Browser runtime remains unavailable for screenshot inspection.
